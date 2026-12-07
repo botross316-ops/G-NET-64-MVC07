@@ -1,9 +1,10 @@
 ﻿using AutoMapper;
 using gymmanagement.BLL.ViewModel.MemberViewModel;
+using gymmanagement.BLL.ViowModel.MembershipViewModels;
 using gymmanagement.BLL.ViowModel.MemberViewModel;
 using gymmanagement.BLL.ViowModel.MemberViowModel;
-using gymmanagement.DAL.Date.Models;
 using gymmanagement.BLL.ViowModel.SessionViewModel;
+using gymmanagement.DAL.Date.Models;
  
 using Microsoft.Data.SqlClient;
 using System;
@@ -19,12 +20,20 @@ namespace gymmanagement.BLL
 
         public MappingProfile() 
         {
+            CreateMap<plan, PlanSelectListViewModel>();
+            CreateMap<Membership, MemberShipViewModel>()
+    .ForMember(dest => dest.MemberName,
+        opt => opt.MapFrom(src => src.Member.Name))
+    .ForMember(dest => dest.PlanName,
+        opt => opt.MapFrom(src => src.plan.Name))
+    .ForMember(dest => dest.StartDate,
+        opt => opt.MapFrom(src => src.CreateAt));
+            CreateMap<Member, MemberSelectListViewModel>();
             CreateMap<Member, MemberViowModel>()
 
                    .ForMember(dest => dest.Address, opt => opt.MapFrom(src => $"{src.Adress.BuildingNumber}-{src.Adress.Street}-{src.Adress.City}"))
                    .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()));
-
-            CreateMap<HealthRecord, HealthRecordViewModel>();
+            CreateMap<HealthRecord, HealthRecordViewModel>().ReverseMap();
 
             CreateMap<Member, MemberToUpdateViewModel>()
                 .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Adress.BuildingNumber))

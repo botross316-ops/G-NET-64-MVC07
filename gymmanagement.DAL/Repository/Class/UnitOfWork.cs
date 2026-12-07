@@ -11,8 +11,10 @@ namespace gymmanagement.DAL.Repository.Class
 {
     public class UnitOfWork : IUnitOfWork
     {
-        private readonly Dbcontext_gym dbcontext_;
 
+        public IMembershipRepository MembershipRepository { get; }
+        private readonly Dbcontext_gym dbcontext_;
+        public IBookingRepository BookingRepository { get; }
         private readonly Dictionary<string, object> Repository =
             new Dictionary<string, object>();
 
@@ -20,9 +22,13 @@ namespace gymmanagement.DAL.Repository.Class
         {
             this.dbcontext_ = dbcontext_;
             SessionRepository = new SessionRepository(dbcontext_);
+            MembershipRepository = new MembershipRepository(dbcontext_);
+            BookingRepository = new BookingRepository(dbcontext_);
         }
 
         public ISessionRepository SessionRepository { get; }
+
+      
 
         public IGenericRepository<TEntity> GenericRepository<TEntity>()
             where TEntity : Base_Entity, new()

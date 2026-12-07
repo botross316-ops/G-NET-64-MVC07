@@ -17,7 +17,7 @@ namespace gymmanagement.DAL.Date.Models
 
         public bool IsActive => EndDate > DateTime.Now;
         //public DateTime StartDate { get; set; }
-        // Inher 
+        //Inher
         public DateTime EndDate { get; set; }
     }
 }

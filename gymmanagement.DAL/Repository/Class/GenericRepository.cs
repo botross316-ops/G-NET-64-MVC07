@@ -34,7 +34,9 @@ namespace gymmanagement.DAL.Repository.Class
             _Set.Remove(entity);
         }
 
-        public async Task<TEntity?> GetByIdAsync(int Id, CancellationToken ct = default)
+        public async Task<TEntity?> GetByIdAsync(
+            int Id,
+            CancellationToken ct = default)
         {
             return await _Set.FindAsync(new object[] { Id }, ct);
         }
@@ -43,7 +45,8 @@ namespace gymmanagement.DAL.Repository.Class
             bool tracking = false,
             CancellationToken ct = default)
         {
-            IQueryable<TEntity> query = tracking ? _Set : _Set.AsNoTracking();
+            IQueryable<TEntity> query =
+                tracking ? _Set : _Set.AsNoTracking();
 
             return await query.ToListAsync(ct);
         }
@@ -60,7 +63,8 @@ namespace gymmanagement.DAL.Repository.Class
             bool tracking = false,
             CancellationToken ct = default)
         {
-            IQueryable<TEntity> query = tracking ? _Set : _Set.AsNoTracking();
+            IQueryable<TEntity> query =
+                tracking ? _Set : _Set.AsNoTracking();
 
             return await query.FirstOrDefaultAsync(predicate, ct);
         }
@@ -71,6 +75,24 @@ namespace gymmanagement.DAL.Repository.Class
         {
             _Set.Remove(entity);
             return await _DbContext.SaveChangesAsync(ct);
+        }
+
+        public Task<int> CountAsync(
+            Expression<Func<TEntity, bool>>? predicate = null,
+            CancellationToken ct = default)
+        {
+            return predicate is null
+                ? _Set.AsNoTracking().CountAsync(ct)
+                : _Set.AsNoTracking().CountAsync(predicate, ct);
+        }
+
+        public async Task FirstOrDefaultAsync(
+            Func<Membership, bool> value,
+            CancellationToken ct)
+        {
+            await _Set.OfType<Membership>()
+                .AsNoTracking()
+                .FirstOrDefaultAsync(m => value(m), ct);
         }
     }
 }

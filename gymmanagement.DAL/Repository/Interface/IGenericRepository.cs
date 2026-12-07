@@ -1,5 +1,4 @@
-﻿
-using gymmanagement.DAL.Date.Models;
+﻿using gymmanagement.DAL.Date.Models;
 using System.Linq.Expressions;
 
 namespace gymmanagement.DAL.Repository.Interface
@@ -7,7 +6,9 @@ namespace gymmanagement.DAL.Repository.Interface
     public interface IGenericRepository<TEntity>
         where TEntity : Base_Entity, new()
     {
-        Task<TEntity?> GetByIdAsync(int Id, CancellationToken ct = default);
+        Task<TEntity?> GetByIdAsync(
+            int Id,
+            CancellationToken ct = default);
 
         Task<IEnumerable<TEntity>> GetAllyAsync(
             bool tracking = false,
@@ -28,6 +29,16 @@ namespace gymmanagement.DAL.Repository.Interface
             bool tracking = false,
             CancellationToken ct = default);
 
-        Task<int> DeleteAsync(TEntity entity, CancellationToken ct = default);
+        Task<int> DeleteAsync(
+            TEntity entity,
+            CancellationToken ct = default);
+
+        Task<int> CountAsync(
+            Expression<Func<TEntity, bool>>? predicate = null,
+            CancellationToken ct = default);
+
+        Task FirstOrDefaultAsync(
+            Func<Membership, bool> value,
+            CancellationToken ct);
     }
 }

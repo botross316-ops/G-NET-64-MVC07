@@ -1,5 +1,6 @@
 ﻿using gymmanagement.BLL.ViowModel.MemberViewModel;
 using gymmanagement.DAL.Date.Models.Eunms;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -16,6 +17,8 @@ namespace gymmanagement.BLL.ViowModel.MemberViowModel
         [Required(ErrorMessage = "Name Is Required")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contain letters and spaces")]
         public string Name { get; set; } = default!;
+        [Display(Name = "Profile Photo")]
+        public IFormFile? PhotoFile { get; set; }
 
         [Required(ErrorMessage = "Email Is Required")]
         [EmailAddress(ErrorMessage = "Invalid email format")]

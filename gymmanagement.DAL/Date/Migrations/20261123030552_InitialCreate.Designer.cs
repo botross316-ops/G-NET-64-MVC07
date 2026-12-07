@@ -13,7 +13,7 @@ namespace gymmanagement.DAL.Date.Migrations
 {
     [DbContext(typeof(Dbcontext_gym))]
     [Migration("20261123030552_InitialCreate")]
-    partial class InitialCreate
+    partial class InitialCreate_20261123030552
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

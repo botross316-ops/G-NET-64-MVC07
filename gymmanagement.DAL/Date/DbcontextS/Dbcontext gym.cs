@@ -1,11 +1,13 @@
 ﻿using gymmanagement.DAL.Date.configuration;
 using gymmanagement.DAL.Date.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 namespace gymmanagement.DAL.Date.DbcontextS
 
 {
-    public class Dbcontext_gym : DbContext
+    public class Dbcontext_gym :IdentityDbContext<ApplicationUser>
     {
 
 
@@ -22,8 +24,21 @@ namespace gymmanagement.DAL.Date.DbcontextS
         //}
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+
+            base.OnModelCreating(modelBuilder);
             //modelBuilder.ApplyConfiguration<plan>(configuration: new plan_configuratoin());
             modelBuilder.ApplyConfigurationsFromAssembly (Assembly.GetExecutingAssembly());
+
+            modelBuilder.Entity<ApplicationUser>(EB =>
+            {
+                EB.Property(X => X.FirstName)
+                .HasColumnType("varchar")
+                .HasMaxLength(50);
+
+                EB.Property(X => X.LastName)
+                .HasColumnType("varchar")
+                .HasMaxLength(50);
+            });
         }
 
         public DbSet<plan>plans { get; set; }
@@ -34,5 +49,6 @@ namespace gymmanagement.DAL.Date.DbcontextS
         public DbSet<HealthRecord> HealthRecord { get; set; }
         public DbSet<Membership> Membership { get; set; }
         public DbSet<Booking> Booking { get; set; }
+       
     }
 }

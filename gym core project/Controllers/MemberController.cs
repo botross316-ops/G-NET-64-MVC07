@@ -4,11 +4,13 @@ using gymmanagement.BLL.Services.Classes;
 using gymmanagement.BLL.ViowModel.MemberViewModel;
 using gymmanagement.BLL.ViowModel.MemberViowModel;
 using gymmanagement.DAL.Date.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
 namespace gymmanagement.DAL.Controllers
 {
+    [Authorize(Roles = "SuperAdmin")]
     public class MemberController : Controller
     {
         private readonly MemberServices _memberServices;
@@ -36,29 +38,39 @@ namespace gymmanagement.DAL.Controllers
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult>Create(CreateMemberViewModel member, CancellationToken ct)
+        public async Task<IActionResult> Create(CreateMemberViewModel member, CancellationToken ct)
         {
+            foreach (var item in ModelState)
+            {
+                foreach (var error in item.Value.Errors)
+                {
+                    Console.WriteLine($"Field: {item.Key} - Error: {error.ErrorMessage}");
+                }
+            }
+            Console.WriteLine(member.PhotoFile == null
+    ? "Photo is NULL"
+    : "Photo received: " + member.PhotoFile.FileName);
+
+
             if (!ModelState.IsValid)
-            {  return View(viewName:"Create" ,  member); }
+            {
+                return View("Create", member);
+            }
 
             var result = await _memberServices.CreateMemberAsync(member, ct);
 
-            if(!result)
+            if (!result)
             {
-                TempData[key: "ErrorMessage"] = "  Email or phone already exists. ";
-
-                ModelState.AddModelError(string.Empty, errorMessage: " Email or phone already exists.");
-
-                return View(viewName: "Create", member);
-                    
-                    }
-            else
-            {
-                TempData[key: "SuccessMessage"] = "Member Created Successfully   ";
+                TempData["ErrorMessage"] = "Email or phone already exists.";
+                ModelState.AddModelError(string.Empty, "Email or phone already exists.");
+                return View("Create", member);
             }
-            return RedirectToAction(nameof(Index));
 
+            TempData["SuccessMessage"] = "Member Created Successfully";
+            return RedirectToAction(nameof(Index));
         }
+
+
 
         public async Task<IActionResult> MemberDetails(int id, CancellationToken ct)
         {
